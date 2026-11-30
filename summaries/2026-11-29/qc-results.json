@@ -159,5 +159,168 @@
       "any": false,
       "details": []
     }
+  },
+  "behavioral_sciences": {
+    "verdict": "ok",
+    "accuracy": 5,
+    "coverage": 5,
+    "fluency": 5,
+    "discrepancies": [],
+    "lost_content": {
+      "any": false,
+      "details": []
+    },
+    "missed_papers": [],
+    "notes": []
+  },
+  "child_adolescent_misc_part1": {
+    "verdict": "review",
+    "accuracy": 4,
+    "coverage": 5,
+    "fluency": 5,
+    "discrepancies": [
+      {
+        "said": "בסקירת המאמר מ-BMC Psychiatry נאמר כי זמן השהייה במצב רשתי 1 (State 1) נמצא במתאם עם תסמיני היפראקטיביות באוכלוסיית ה-ADHD (דקה 17:58).",
+        "source": "בתקציר המקור צוין כי המתאם בין שיעור זמן השהייה (FOT) במצב 1 לבין תסמיני היפראקטיביות נמצא בקבוצת הסכיזופרניה (SZ), ולא בקבוצת ה-ADHD (\"while hyperactivity symptoms in SZ were associated with FOT in state 1\").",
+        "severity": "high",
+        "scope": "detail"
+      }
+    ],
+    "lost_content": {
+      "any": false,
+      "details": []
+    },
+    "missed_papers": [],
+    "notes": [
+      "במאמר השלישי (Tijdschrift voor Psychiatrie), המנחה ציין תחילה במדויק כי 135 מתוך כלל 300 המופנים לאבחון (45%) דיווחו על חשיבה שמיעתית וששיעורה היה גבוה יותר במובהק בקרב מי שאובחנו עם אוטיזם, אך בהמשך המנחה השנייה התייחסה ל-45% כאל 'כמעט חצי מהנבדקים עם אוטיזם' במקום מכלל המופנים להערכה.",
+      "עיוותי פרוזודיה קלים ונקודתיים מאוד במילים בודדות (כגון בהגיית שם כתב העת ההולנדי בדקה 08:59 וכן מתיחות קלות בדקות 06:30 ו-16:00), ללא פגיעה בהבנת הנאמר."
+    ]
+  },
+  "child_adolescent_misc_part2": {
+    "verdict": "review",
+    "accuracy": 4,
+    "coverage": 5,
+    "fluency": 4,
+    "discrepancies": [
+      {
+        "said": "בדיון על המאמר בנושא בולטות חריגה באוטיזם (Early Intervention in Psychiatry) נאמר בתחילה כי צוות המחקר גייס 144 מבוגרים (דקה 05:53), אף שמיד לאחר מכן צוינה החלוקה הנכונה (101 עם ASD ו-73 ביקורת) ובהמשך צוין המספר הכולל הנכון (174 משתתפים, דקה 07:15).",
+        "source": "המדגם כלל 174 מבוגרים בסך הכל (A total of 174 adults: 101 with ASD and 73 healthy controls).",
+        "severity": "high",
+        "scope": "detail"
+      }
+    ],
+    "lost_content": {
+      "any": false,
+      "details": []
+    },
+    "missed_papers": [],
+    "notes": [
+      "כפילות בעריכה בדקות 01:05–01:34: המנחה חוזרת מילה במילה על פסקה שלמה שהמנחה סיים לומר שניות קודם לכן ('לגמרי. אנחנו ננוע בעצם מהמעגל המשפחתי השקוף... כמו פרוביוטיקה וספורט').",
+      "חוסר התאמה מגדרי קל בדקה 07:11: המנחה פונה אל המנחה בלשון זכר ('אוקיי, אני איתךָ').",
+      "שיבוש הקראה קל בדקה 15:58: נאמר 'A נקודה 817' במקום 'AUC של 0.817' (הערך המדויק כבר נאמר קודם לכן בדקה 15:07)."
+    ]
+  },
+  "cognition_part1": {
+    "verdict": "ok",
+    "accuracy": 5,
+    "coverage": 5,
+    "fluency": 4,
+    "discrepancies": [],
+    "lost_content": {
+      "any": false,
+      "details": []
+    },
+    "missed_papers": [],
+    "notes": [
+      "בסיום הפרק (19:32) המילה האחרונה במשפט הפרידה ('נשתמע...') נקטעת."
+    ]
+  },
+  "cognition_part2": {
+    "verdict": "ok",
+    "accuracy": 5,
+    "coverage": 5,
+    "fluency": 5,
+    "discrepancies": [],
+    "lost_content": {
+      "any": false,
+      "details": []
+    },
+    "missed_papers": [],
+    "notes": []
+  },
+  "neuroscience_part3": {
+    "verdict": "ok",
+    "accuracy": 5,
+    "coverage": 5,
+    "fluency": 5,
+    "discrepancies": [],
+    "lost_content": {
+      "any": false,
+      "details": []
+    },
+    "missed_papers": [],
+    "notes": []
+  },
+  "psychotherapy_part1": {
+    "verdict": "review",
+    "accuracy": 4,
+    "coverage": 5,
+    "fluency": 4,
+    "discrepancies": [
+      {
+        "said": "לשם השוואה, בקבוצת הטיפול המיידי שיעור הנשירה היה 44.4 אחוזים (03:41)",
+        "source": "שיעור הנשירה בקבוצת הטיפול המיידי לאחר 9 חודשים עמד על 44.0% (44.0% in the immediate group at 9 months), ולא 44.4%.",
+        "severity": "high",
+        "scope": "detail"
+      },
+      {
+        "said": "ולאחר מכן, 33 אחוז מהמתבגרים החרדים המשיכו ממש לטיפול חשיפה קליני (07:46)",
+        "source": "33 מתבגרים חרדים במספר מוחלט (מתוך 58 מתבגרים חרדים במדגם, כלומר כ-56.9%) השלימו לאחר מכן טיפול בחשיפה (Thirty-three anxious adolescents subsequently completed exposure therapy), ולא 33% מהם.",
+        "severity": "high",
+        "scope": "detail"
+      },
+      {
+        "said": "של קבוצת המחקר של סניר ליבנה (07:23)",
+        "source": "שם החוקרת הראשית הוא Shner-Livne (שנר-ליבנה), ולא סניר ליבנה.",
+        "severity": "low",
+        "scope": "detail"
+      }
+    ],
+    "lost_content": {
+      "any": false,
+      "details": []
+    },
+    "missed_papers": [],
+    "notes": [
+      "הפרק נקטע באמצע מילה במשפט הסיום (16:15: 'תודה גם למי שהאזין, למידע נו...')."
+    ]
+  },
+  "psychotherapy_part2": {
+    "verdict": "ok",
+    "accuracy": 5,
+    "coverage": 5,
+    "fluency": 5,
+    "discrepancies": [],
+    "lost_content": {
+      "any": false,
+      "details": []
+    },
+    "missed_papers": [],
+    "notes": []
+  },
+  "psychotherapy_part3": {
+    "verdict": "ok",
+    "accuracy": 5,
+    "coverage": 5,
+    "fluency": 5,
+    "discrepancies": [],
+    "lost_content": {
+      "any": false,
+      "details": []
+    },
+    "missed_papers": [],
+    "notes": [
+      "בדקה 02:23 המנחה הוגה את ראשי התיבות GWAS כ-'ג'י-וואו' (לאחר שהמנחה איית G-W-A-S)."
+    ]
   }
 }
