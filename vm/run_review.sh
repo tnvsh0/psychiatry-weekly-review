@@ -92,12 +92,30 @@ sudo -u User -E env "PATH=/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin
     /opt/venv/bin/python -u scripts/weekly_review.py --mode "$MODE"
 EXIT_CODE=$?
 
+# Keep only the two newest notebooklm-auth versions.
+# Every run (and the 6-hourly keepalive) adds a version, and nothing ever removed
+# one: by 2026-12-01 there were 374, each billed as an active version — about
+# ₪65 a month for backups of sessions that expired long ago. Versions are
+# DESTROYED rather than disabled, because a disabled version is still billed as
+# active. Two are kept so the newest backup is never the only one.
+prune_auth_backups() {
+    gcloud secrets versions list notebooklm-auth --project=psych-research-agent \
+        --filter="state!=DESTROYED" --sort-by="~createTime" \
+        --format="value(name)" 2>/dev/null \
+    | tail -n +3 \
+    | while read -r v; do
+        gcloud secrets versions destroy "$v" --secret=notebooklm-auth \
+            --project=psych-research-agent --quiet >/dev/null 2>&1 || true
+      done
+}
+
 # Back up the (possibly refreshed) session to Secret Manager
 if [ -f "$AUTH_FILE" ] && [ $EXIT_CODE -eq 0 ]; then
     echo "Backing up session to Secret Manager..."
     gcloud secrets versions add notebooklm-auth \
         --data-file="$AUTH_FILE" \
         --project=psych-research-agent 2>/dev/null || true
+    prune_auth_backups
 fi
 
 echo "=== Done: $(date) (exit $EXIT_CODE) ==="

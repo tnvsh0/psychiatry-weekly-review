@@ -55,7 +55,18 @@ fi
 
 echo "Session is alive."
 
-# Save back to Secret Manager (keeps a fresh backup)
+# Save back to Secret Manager (keeps a fresh backup), then keep only the two
+# newest versions. This keepalive runs every 6 hours the VM is up and was the
+# biggest source of the 374 billed versions found on 2026-12-01; destroyed
+# rather than disabled, because disabled versions are still billed as active.
 gcloud secrets versions add notebooklm-auth \
     --data-file="$AUTH_FILE" \
     --project=psych-research-agent > /dev/null 2>&1 || true
+gcloud secrets versions list notebooklm-auth --project=psych-research-agent \
+    --filter="state!=DESTROYED" --sort-by="~createTime" \
+    --format="value(name)" 2>/dev/null \
+| tail -n +3 \
+| while read -r v; do
+    gcloud secrets versions destroy "$v" --secret=notebooklm-auth \
+        --project=psych-research-agent --quiet >/dev/null 2>&1 || true
+  done
