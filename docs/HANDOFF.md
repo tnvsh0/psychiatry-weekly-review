@@ -49,6 +49,18 @@ gcloud secrets versions access latest --secret=notebooklm-auth --project=psych-r
   | sudo -u User tee /home/User/.notebooklm/profiles/default/storage_state.json >/dev/null
 sudo chmod 600 /home/User/.notebooklm/profiles/default/storage_state.json
 ```
+`notebooklm-auth` keeps only its **two newest versions** (since 2026-12-01,
+PR #112 here and psychiatry-book-podcasts #43): every backup is followed by
+destroying the older ones. Before that, every run and every 6-hourly keepalive
+added a version and none was ever removed — 374 billed versions, ~₪65/month.
+
+Access granted for that (record):
+- **Role:** `roles/secretmanager.secretVersionManager`
+- **Principal:** service account `weekly-review-runner@psych-research-agent.iam.gserviceaccount.com` (the VM's)
+- **Scope:** the `notebooklm-auth` secret only — not project-wide
+- **Date:** 2026-12-01
+- **Approved by the owner in chat.** The account already had `secretAccessor` and `secretVersionAdder` on the same secret.
+
 A fresh `notebooklm login` **invalidates the previous session** and therefore
 breaks the other two projects — always coordinate before doing it. Login must
 happen *inside* the VM via Chrome Remote Desktop (never from the home PC).
