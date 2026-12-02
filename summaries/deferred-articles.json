@@ -1,69 +1,5 @@
 [
   {
-    "pmid": "42915011",
-    "title": "Mental health, ADHD, and autism: two reports, one call to act",
-    "journal": "Lancet Child Adolesc Health",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42915011/",
-    "topic_id": "child_adolescent_highimpact",
-    "first_seen": "2026-10-25"
-  },
-  {
-    "pmid": "42905733",
-    "title": "Psilocybin and Inflammatory and Mitochondrial Stress Markers in Parkinson Disease: A Nonrandomized Clinical Trial",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42905733/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-10-25"
-  },
-  {
-    "pmid": "42905694",
-    "title": "Issues Regarding GLP-1 RA Use in Eating Disorders-Reply",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42905694/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-10-25"
-  },
-  {
-    "pmid": "42905664",
-    "title": "Issues Regarding GLP-1 RA Use in Eating Disorders",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42905664/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-10-25"
-  },
-  {
-    "pmid": "42905679",
-    "title": "Evaluating Large Language Models for Mental Health Care",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42905679/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-10-25"
-  },
-  {
-    "pmid": "42905696",
-    "title": "Issues Regarding GLP-1 RA Use in Eating Disorders",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42905696/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-10-25"
-  },
-  {
-    "pmid": "42905667",
-    "title": "Issues Regarding GLP-1 RA Use in Eating Disorders",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42905667/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-10-25"
-  },
-  {
-    "pmid": "42904792",
-    "title": "Preventing autoimmunity after alemtuzumab in multiple sclerosis: regulatory T cells resist expansion",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42904792/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-10-25"
-  },
-  {
     "pmid": "42950874",
     "title": "In crisis: the mental health system promised me choice, then demanded compliance",
     "journal": "Lancet Psychiatry",
@@ -454,5 +390,93 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/43063027/",
     "topic_id": "psychotherapy",
     "first_seen": "2026-11-22"
+  },
+  {
+    "pmid": "43066667",
+    "title": "Expression of Concern: \"Efficacy of Paroxetine in the Treatment of Adolescent Major Depression: A Randomized, Controlled Trial\" (J Am Acad Child Adolesc Psychiatry, 40(7):762-772)",
+    "journal": "J Am Acad Child Adolesc Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43066667/",
+    "topic_id": "child_adolescent_core",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43085842",
+    "title": "Hats Off: Journal Awards 2026",
+    "journal": "J Am Acad Child Adolesc Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43085842/",
+    "topic_id": "child_adolescent_core",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43071392",
+    "title": "Short-Form Videos and Adolescent Mental Health",
+    "journal": "JAMA Pediatr",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43071392/",
+    "topic_id": "child_adolescent_highimpact",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43071396",
+    "title": "Outcome Ascertainment in Circumcision and Autism Analyses",
+    "journal": "JAMA Pediatr",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43071396/",
+    "topic_id": "child_adolescent_highimpact",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43071391",
+    "title": "Outcome Ascertainment in Circumcision and Autism Analyses-Reply",
+    "journal": "JAMA Pediatr",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43071391/",
+    "topic_id": "child_adolescent_highimpact",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43084316",
+    "title": "Rethinking Priorities in Psychosis Interventions",
+    "journal": "JAMA Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43084316/",
+    "topic_id": "general_psychiatry_clinical",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43085913",
+    "title": "Exploring Dose-Response Relationships in Transcranial Direct Current Stimulation Studies: Insights From Electric Field Simulations",
+    "journal": "Biol Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43085913/",
+    "topic_id": "general_psychiatry_bio",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43085912",
+    "title": "Losing the Ability to Stay: Brain-State Stability as a Functional Magnetic Resonance Imaging Marker for Cognitive Decline in Alzheimer's Disease",
+    "journal": "Biol Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43085912/",
+    "topic_id": "general_psychiatry_bio",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43079956",
+    "title": "Childhood Trauma and Functional Impairment in Adult ADHD: Mediating Roles of Symptoms and Depression",
+    "journal": "Eur Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43079956/",
+    "topic_id": "child_development",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43094294",
+    "title": "From heterogeneous to identical burst suppression: a continuum of network simplification",
+    "journal": "Brain",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43094294/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43086018",
+    "title": "The Cerebellum Contributes to Reward Learning Within a Narrow Temporal Window",
+    "journal": "J Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43086018/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-11-29"
   }
 ]

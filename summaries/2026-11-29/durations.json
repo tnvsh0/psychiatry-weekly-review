@@ -1,6 +1,6 @@
 {
   "child_adolescent_core": 871,
-  "child_adolescent_highimpact": 732,
+  "child_adolescent_highimpact": 757,
   "general_psychiatry_clinical_part1": 913,
   "general_psychiatry_clinical_part2": 1105,
   "general_psychiatry_clinical_part3": 958,
@@ -9,5 +9,14 @@
   "child_development_part1": 896,
   "child_development_part2": 793,
   "neuroscience_part1": 1408,
-  "neuroscience_part2": 900
+  "neuroscience_part2": 900,
+  "behavioral_sciences": 1042,
+  "child_adolescent_misc_part1": 731,
+  "child_adolescent_misc_part2": 1056,
+  "cognition_part1": 1172,
+  "cognition_part2": 817,
+  "neuroscience_part3": 833,
+  "psychotherapy_part1": 975,
+  "psychotherapy_part2": 769,
+  "psychotherapy_part3": 996
 }
