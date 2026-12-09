@@ -1,93 +1,5 @@
 [
   {
-    "pmid": "42950874",
-    "title": "In crisis: the mental health system promised me choice, then demanded compliance",
-    "journal": "Lancet Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42950874/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42949734",
-    "title": "Protocol Deviations in Connectivity-Based Targets for Depression-Reply",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42949734/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42950873",
-    "title": "Transforming suicide helpline services into resilient global health infrastructure",
-    "journal": "Lancet Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42950873/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42949739",
-    "title": "Suicide as System Collapse and the Need for Deep Phenotyping",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42949739/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42949728",
-    "title": "Protocol Deviations in Connectivity-Based Targets for Depression",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42949728/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42946689",
-    "title": "The Diagnostic Model for the Future DSM: Rationale and Implications for Clinical Practice and Psychiatric Research",
-    "journal": "Am J Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42946689/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42951433",
-    "title": "Linking Circuit Deficits With Electroencephalography Through Computational Modeling for Psychosis Prediction",
-    "journal": "Biol Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42951433/",
-    "topic_id": "general_psychiatry_bio",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42951431",
-    "title": "The Promise of Causality-Informed Models for Generalizable and Replicable Neuroimaging Prediction of Therapeutic Response",
-    "journal": "Biol Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42951431/",
-    "topic_id": "general_psychiatry_bio",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42956063",
-    "title": "Reply: Cerebral hypoperfusion, not amyloid, initiates the brain-first subtype in Lewy body dementia",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42956063/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42957378",
-    "title": "Neuropathy and myopathy: an under-recognized phenotypic convergence in rare genetic disorders",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42957378/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-01"
-  },
-  {
-    "pmid": "42956064",
-    "title": "Cerebral hypoperfusion, not amyloid, initiates the brain-first subtype in Lewy body dementia",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42956064/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-01"
-  },
-  {
     "pmid": "42982896",
     "title": "Retraction Note: Population-adjusted numbers, demographics and mental health among children and adolescents referred to the Norwegian National Center for Gender Incongruence over two decades",
     "journal": "Eur Child Adolesc Psychiatry",
@@ -478,5 +390,77 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/43086018/",
     "topic_id": "neuroscience",
     "first_seen": "2026-11-29"
+  },
+  {
+    "pmid": "43111797",
+    "title": "Screen Use Behaviors in Adolescents With Autism Spectrum Disorder",
+    "journal": "JAMA Pediatr",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43111797/",
+    "topic_id": "child_adolescent_highimpact",
+    "first_seen": "2026-12-06"
+  },
+  {
+    "pmid": "43126173",
+    "title": "Reaching out to people experiencing acute suicidal crises",
+    "journal": "Lancet Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43126173/",
+    "topic_id": "general_psychiatry_clinical",
+    "first_seen": "2026-12-06"
+  },
+  {
+    "pmid": "43123561",
+    "title": "Protecting Individual Agency in an Ecosystem of Artificial Intelligence Agents",
+    "journal": "JAMA Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43123561/",
+    "topic_id": "general_psychiatry_clinical",
+    "first_seen": "2026-12-06"
+  },
+  {
+    "pmid": "43120070",
+    "title": "Neuronal selection",
+    "journal": "Nat Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43120070/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-06"
+  },
+  {
+    "pmid": "43120069",
+    "title": "Environment and brain health",
+    "journal": "Nat Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43120069/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-06"
+  },
+  {
+    "pmid": "43120068",
+    "title": "Crossing the border",
+    "journal": "Nat Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43120068/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-06"
+  },
+  {
+    "pmid": "43120067",
+    "title": "Words in the wild",
+    "journal": "Nat Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43120067/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-06"
+  },
+  {
+    "pmid": "43127009",
+    "title": "Science in the open: lessons from the FlyWire connectome",
+    "journal": "Nat Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43127009/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-06"
+  },
+  {
+    "pmid": "43142669",
+    "title": "Methodological Considerations, Clinical Implications, and Future Directions in Individual Participant Data Meta-Analyses of Psychotherapy for Borderline Personality Disorder",
+    "journal": "Psychother Psychosom",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43142669/",
+    "topic_id": "psychotherapy",
+    "first_seen": "2026-12-06"
   }
 ]
