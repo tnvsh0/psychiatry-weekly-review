@@ -1,0 +1,97 @@
+[
+  {
+    "pmid": "43160486",
+    "channel": "child",
+    "score": 4,
+    "source_topic_id": "child_adolescent_core_part2",
+    "article": {
+      "pmid": "43160486",
+      "title": "Systematic Review: Neural Underpinnings of Subthreshold Symptomatic Risk for Bipolar Disorder in Young People",
+      "journal": "J Am Acad Child Adolesc Psychiatry",
+      "authors": "Shao R et al.",
+      "pub_date": "2026 Dec 9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43160486/",
+      "topic": "Child & Adolescent Psychiatry — Core",
+      "abstract": "OBJECTIVE: Individuals showing subthreshold symptomatic risks for bipolar disorder (BD) exhibit changes in brain structures and functions, which can serve as putative brain markers for early identification and intervention. This systematic review summarizes the key neural underpinnings of BD symptomatic risk, and evaluates whether these neural processes are further dependent on the individual's concurrent familial risk.\n\nMETHOD: We searched the online databases of Pubmed, Embase, PsycInfo and Web of Science up to August 20, 2026. All included studies compared the neural measures of young individuals with subthreshold BD-related symptoms against those of non-symptomatic controls. All articles were screened and rated by independent reviewers following the PRISMA guidelines (PROSPERO preregistration number: CRD420261288737).\n\nRESULTS: Twenty-five studies were identified including 1,067 individuals with symptomatic risk, among whom 647 presented with concurrent familial risk for BD. The studies also included 582 non-symptomatic individuals with familial risk, and 1,010 healthy controls. The strongest evidence indicates decreased structural volumes of the precentral gyrus and cerebellum, but increased gray-matter volumes of the occipital cortex and ventromedial prefrontal cortex, as well as more positive resting-state functional connectivity between hippocampus and cerebellum, among individuals with both symptomatic and familial risks compared to those with only familial risks.\n\nCONCLUSION: BD symptomatic risk occurring together with familial history is characterized by both structural decrease and increase of brain regions involved in sensorimotor and emotion functions, along with elevated default-mode connectivity. Future research needs to adopt consistent definition of BD symptomatic group and examine task-based functional patterns.",
+      "impact_factor": 10.2,
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "study_type_he": "מאמר סקירה",
+      "has_full_text": false,
+      "pmc_id": null
+    }
+  },
+  {
+    "pmid": "43148588",
+    "channel": "psychiatry",
+    "score": 4,
+    "source_topic_id": "general_psychiatry_clinical_part3",
+    "article": {
+      "pmid": "43148588",
+      "title": "Psychiatric advance directives at the transition to adult mental health care",
+      "journal": "Lancet Psychiatry",
+      "authors": "Stewart T",
+      "pub_date": "2026 Dec 7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148588/",
+      "topic": "General Psychiatry — Clinical",
+      "abstract": "Psychiatric advance directives allow people with severe mental illness to record treatment preferences, refusals, crisis contacts, and a proxy for periods when illness compromises decision making. In adults, meta-analyses of randomised controlled trials associate advance-statement and crisis-planning interventions with relative reductions in compulsory admission, although individual trials are inconsistent. This Personal View proposes that the supported, repeated conversation that such a document supports matters at least as much as the legal instrument, but the trials cannot yet isolate that component. Yet, most jurisdictions restrict valid directives to adults, excluding adolescents at the exact stage when coercion, family involvement, and service transition make planning most relevant. Around one in seven people aged 10-19 years have a mental disorder, about a quarter of young inpatients in high-income countries are detained, and seclusion and restraint remain common. This Personal View argues that the legal threshold of age 18 years is a revisable policy choice and sets out an author-developed developmental pathway that is capacity based, family supported, equity focused, revocable, and safeguarded, and builds towards, rather than begins at, a ratified adult directive.",
+      "impact_factor": 64.3,
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "study_type_he": "מאמר סקירה",
+      "has_full_text": false,
+      "pmc_id": null
+    }
+  },
+  {
+    "pmid": "43142674",
+    "channel": "therapy",
+    "score": 6,
+    "source_topic_id": "psychotherapy_part3",
+    "article": {
+      "pmid": "43142674",
+      "title": "Modifiers in Effects of Combined Pharmacotherapy and Psychotherapy versus Pharmacotherapy Alone for Adult Depression: An Individual Participant Data Meta-Analysis",
+      "journal": "Psychother Psychosom",
+      "authors": "Ciharova M et al.",
+      "pub_date": "2026 Nov 30",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43142674/",
+      "topic": "Psychotherapy & Interventions",
+      "abstract": "INTRODUCTION: It is not clear which individual-patient- and study-level variables modify the effects in the comparison of combined treatment versus pharmacotherapy alone for adult depression.\n\nMETHODS: Randomized trials comparing combined treatment with pharmacotherapy alone were identified on September 1, 2024, and individual participant data (IPD) requested from the authors. One-stage IPD meta-analyses were conducted to estimate effects on depressive symptoms at posttreatment and follow-up, response, remission, and reliable improvement and to assess effect modifiers.\n\nRESULTS: Of 75 eligible studies, 31 (41.33%) provided their IPD (3,703 participants). Combined treatment was more effective in reducing depressive symptoms at posttreatment (SMD = 0.45, 95% confidence interval [95% CI]: 0.27-0.64), 6- (SMD = 0.55, 95% CI: 0.25-0.85) and 12-month follow-up (SMD = 0.22, 95% CI: 0.02-0.43). The effect size was smaller in studies that provided IPD than in those that did not. No patient-level effect modifiers were identified. No difference between the two arms was found in studies using SSRIs (as opposed to other antidepressants) and recruiting specific target groups (versus unselected adult populations), and the difference between combined treatment and pharmacotherapy alone was larger if pharmacotherapy was not administered adequately, but these findings were not confirmed in sensitivity analyses. Several patient-level characteristics predicted higher depressive symptoms at posttreatment, regardless of treatment condition.\n\nCONCLUSION: Combined treatment outperforms pharmacotherapy alone regardless of individual characteristics. Thus, its delivery does not have to be limited to specific patient subgroups. However, IPD were available for only 41% of eligible studies, thus limiting this sample's representativeness.\n\nProviding combined treatments to adults with depression who will likely benefit from them may increase effectiveness, but we also need to prevent wasting resources if patients do not need intensive treatments to get better. To understand which treatment works better for whom, we need to know baseline socio-demographic or clinical characteristics which make patients more likely to benefit from one treatment or another, so-called effect modifiers. However, effect modifiers are not known for the comparison between combined psychotherapy and pharmacotherapy, and pharmacotherapy alone. Therefore, we conducted an individual participant data meta-analysis, meaning statistical integration of data of specific participants, coming from 31 previous studies, to identify these effect modifiers. Combined treatment was more effective than pharmacotherapy alone, and this was regardless of any socio-demographic or clinical characteristics, such as gender, age, education, ethnicity, severity, or comorbidity. The only lack of difference was found in studies which used selective serotonin reuptake inhibitors as their antidepressant medication, or those which were conducted in specific subgroups, such as patients with comorbidities. If pharmacotherapy was delivered according to treatment guidelines, the difference between pharmacotherapy alone and combined treatment was smaller. Yet, these findings were not confirmed in subsequent analyses. In addition, several characteristics related to severity and comorbidity, and unemployment, were associated with higher depressive symptoms after treatment, no matter which treatment the participant received. Combined treatment is the best treatment option for depression. Adequately taken pharmacotherapy might decrease the need of additional psychotherapy if psychotherapy is unavailable or not according to patient’s wishes.",
+      "impact_factor": 15.0,
+      "pubtype": [
+        "Journal Article",
+        "Meta-Analysis"
+      ],
+      "study_type_he": "מטה-אנליזה",
+      "has_full_text": false,
+      "pmc_id": null
+    }
+  },
+  {
+    "pmid": "43170229",
+    "channel": "therapy",
+    "score": 4,
+    "source_topic_id": "behavioral_sciences_part1",
+    "article": {
+      "pmid": "43170229",
+      "title": "Core misperceptions",
+      "journal": "Behav Brain Sci",
+      "authors": "Dillon MR",
+      "pub_date": "2026 Dec 11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43170229/",
+      "topic": "Behavioral Sciences",
+      "abstract": "The article: (1) misstates the core-knowledge hypothesis and consequently argues against a straw person; (2) misses replies to prior core-perception accounts, which become undefeated prolepses; and (3) focuses on properties that are common to, not distinctive of, perception and core knowledge. Core knowledge's \"territory in between\" still provides guidelines for how we conceive of the mind, its states and processes.",
+      "impact_factor": 20.0,
+      "pubtype": [
+        "Journal Article"
+      ],
+      "study_type_he": "מאמר מחקרי",
+      "has_full_text": false,
+      "pmc_id": null
+    }
+  }
+]
