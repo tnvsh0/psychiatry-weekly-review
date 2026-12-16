@@ -1,109 +1,5 @@
 [
   {
-    "pmid": "42982896",
-    "title": "Retraction Note: Population-adjusted numbers, demographics and mental health among children and adolescents referred to the Norwegian National Center for Gender Incongruence over two decades",
-    "journal": "Eur Child Adolesc Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42982896/",
-    "topic_id": "child_adolescent_core",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42994444",
-    "title": "The invisible toll on Gaza's health-care workers",
-    "journal": "Lancet Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42994444/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42981066",
-    "title": "Further Clarification of Outcome Reporting in Clinical Trial-Reply",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42981066/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42981085",
-    "title": "The Clinical Utility of AI-Based Prediction and Stratification Models",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42981085/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42981076",
-    "title": "Further Clarification of Outcome Reporting in Clinical Trial",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42981076/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42981089",
-    "title": "Office-Based Methadone Treatment-Has the Moment Arrived?",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42981089/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42972094",
-    "title": "Correcting automatic decisions",
-    "journal": "Nat Neurosci",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42972094/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42972096",
-    "title": "Misfolded tau propagates via templated seeding",
-    "journal": "Nat Neurosci",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42972096/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42995002",
-    "title": "Thalamic stereoEEG in epilepsy: from cortical dogma to network-based hypotheses",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42995002/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42972095",
-    "title": "It's time to split",
-    "journal": "Nat Neurosci",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42972095/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42973074",
-    "title": "Reply: Clarifying incremental accuracy and thresholds for a plasma tau-to-amyloid ratio",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42973074/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42972093",
-    "title": "A brain of many microglia origins",
-    "journal": "Nat Neurosci",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42972093/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-08"
-  },
-  {
-    "pmid": "42973061",
-    "title": "Clarifying incremental accuracy and thresholds for a plasma tau-to-amyloid ratio",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42973061/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-08"
-  },
-  {
     "pmid": "43018715",
     "title": "Child and adolescent psychiatry in a polarized world - the societal and professional policy role of European child and adolescent psychiatry",
     "journal": "Eur Child Adolesc Psychiatry",
@@ -368,14 +264,6 @@
     "first_seen": "2026-11-29"
   },
   {
-    "pmid": "43079956",
-    "title": "Childhood Trauma and Functional Impairment in Adult ADHD: Mediating Roles of Symptoms and Depression",
-    "journal": "Eur Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43079956/",
-    "topic_id": "child_development",
-    "first_seen": "2026-11-29"
-  },
-  {
     "pmid": "43094294",
     "title": "From heterogeneous to identical burst suppression: a continuum of network simplification",
     "journal": "Brain",
@@ -456,11 +344,139 @@
     "first_seen": "2026-12-06"
   },
   {
+    "pmid": "43159066",
+    "title": "Decline of Geriatric Psychiatry in the US-Strategies for Growing the Profession",
+    "journal": "JAMA Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43159066/",
+    "topic_id": "general_psychiatry_clinical",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43154170",
+    "title": "Response Ability Theatre: extracts from A Call for Evidence",
+    "journal": "Lancet Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43154170/",
+    "topic_id": "general_psychiatry_clinical",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43159076",
+    "title": "What the ENHANCE Trial Establishes and What It Does Not",
+    "journal": "JAMA Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43159076/",
+    "topic_id": "general_psychiatry_clinical",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43173215",
+    "title": "\"Admixed Brazilian centenarians may contribute to understanding the heritability of human lifespan and biological resilience\"",
+    "journal": "Mol Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43173215/",
+    "topic_id": "general_psychiatry_bio",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43166695",
+    "title": "Expression of Concern for: \"Limbic Pathology in Schizophrenia: The Entorhinal Region-A Morphometric Study\"",
+    "journal": "Biol Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43166695/",
+    "topic_id": "general_psychiatry_bio",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43160944",
+    "title": "Mechanisms Underlying Depression Biotypes for Precision Psychiatry",
+    "journal": "Biol Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43160944/",
+    "topic_id": "general_psychiatry_bio",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43160945",
+    "title": "Of Hearts and Minds: Reproducible and Nonreproducible Brain-Body Signatures in Major Depression",
+    "journal": "Biol Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43160945/",
+    "topic_id": "general_psychiatry_bio",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43161448",
+    "title": "The maternal brain after injury",
+    "journal": "Nat Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43161448/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43162434",
+    "title": "Separating BIN1 repeat expansion from BIN1 aggregation in multiple system atrophy",
+    "journal": "Brain",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43162434/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43161085",
+    "title": "Reexamining Vigabatrin: Evidence for GABA(B)-Dependent Seizure Suppression",
+    "journal": "J Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43161085/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43155132",
+    "title": "Principles for modeling neurodegenerative disease with human stem cells",
+    "journal": "Nat Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43155132/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43162232",
+    "title": "Reply: Separating BIN1 repeat expansion from BIN1 aggregation in multiple system atrophy",
+    "journal": "Brain",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43162232/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43153290",
+    "title": "Advancing prevention in amyotrophic lateral sclerosis and frontotemporal dementia",
+    "journal": "Brain",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43153290/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43167923",
+    "title": "Cracking the code for a limbic-mediated migraine circuit via central CGRP signalling",
+    "journal": "Brain",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43167923/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43171284",
+    "title": "The Role of Follow-Up Support in Single-Session Procrastination Interventions",
+    "journal": "Psychother Psychosom",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43171284/",
+    "topic_id": "psychotherapy",
+    "first_seen": "2026-12-13"
+  },
+  {
     "pmid": "43142669",
     "title": "Methodological Considerations, Clinical Implications, and Future Directions in Individual Participant Data Meta-Analyses of Psychotherapy for Borderline Personality Disorder",
     "journal": "Psychother Psychosom",
     "url": "https://pubmed.ncbi.nlm.nih.gov/43142669/",
     "topic_id": "psychotherapy",
-    "first_seen": "2026-12-06"
+    "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43165739",
+    "title": "Corrigendum",
+    "journal": "J Cogn Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43165739/",
+    "topic_id": "cognition",
+    "first_seen": "2026-12-13"
   }
 ]
