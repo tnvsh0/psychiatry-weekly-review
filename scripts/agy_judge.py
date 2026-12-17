@@ -45,7 +45,34 @@ from pathlib import Path
 # every other failure — so for a week nothing said the judge was gone. agy
 # 1.4.3 offers Gemini 4 Argon as its Pro-class model. If the model disappears
 # again, _model_missing() below now names it, and the owner gets one alert.
-DEFAULT_AGY_MODEL = os.environ.get("AGY_JUDGE_MODEL", "gemini-4-argon-high")
+DEFAULT_AGY_MODEL = os.environ.get("AGY_JUDGE_MODEL", "gemini-4-neon-high")
+
+# agy renames its models every few weeks (gemini-3.1-pro → Gemini 4 Argon in
+# October, Argon → Neon/Carbon/Hydrogen in December), and each time the judge
+# stopped dead until someone noticed. Instead of one name, the judge takes the
+# first of these that agy currently offers. Neon was verified on 2026-12-17 to
+# hear a Hebrew episode through read_file. Flash-class models are deliberately
+# absent: they cannot follow the judge prompt; see (4).
+JUDGE_MODEL_PREFERENCE = [
+    DEFAULT_AGY_MODEL,
+    "gemini-4-neon-high", "gemini-4-neon-xhigh",
+    "gemini-4-carbon-high", "gemini-4-hydrogen-high",
+    "gemini-4-argon-high",
+]
+
+
+def _available_judge_model(exe: str) -> str:
+    """The first preferred judge model that agy offers right now."""
+    try:
+        out = subprocess.run([exe, "models"], capture_output=True, text=True,
+                             encoding="utf-8", errors="replace", timeout=120).stdout
+    except Exception:
+        return DEFAULT_AGY_MODEL
+    offered = {ln.split()[0] for ln in out.splitlines() if ln.strip() and "\t" in ln}
+    for m in JUDGE_MODEL_PREFERENCE:
+        if m in offered:
+            return m
+    return DEFAULT_AGY_MODEL
 
 # A judge call runs 5-10 minutes: it listens to a 25-45 minute episode and
 # reads a chapter. agy's own default is 5 minutes, which cuts off mid-verdict.
@@ -117,6 +144,19 @@ _NO_TOOLS = (
     "shell pipeline or tool to open, convert, extract or transcribe them — no "
     "cat, no pdftotext, no ffmpeg. Any such call is denied and you will "
     "produce nothing.\n\n"
+)
+
+# agy 1.5 (December 2026) stopped turning `@/path` in a -p prompt into an
+# attachment: the reference stays plain text, and every model answered "no audio
+# was attached". Media now reaches the model through agy's own read_file tool,
+# which returns audio and PDF as media rather than text. So the judge asks for
+# exactly that tool on exactly these files, and nothing else. read_file needs
+# the allow rules vm/setup_agy.sh writes for the two repositories.
+_READ_FILES = (
+    "First use the read_file tool on each of these files, which are ATTACHED "
+    "media: {paths}. read_file returns the audio itself — listen to it in full. "
+    "Use read_file only for these files, and no other tool: no shell, no "
+    "commands, no conversion.\n\n"
 )
 
 # Retries, because every way this fails is intermittent rather than a broken
@@ -362,7 +402,9 @@ def judge_with_agy(prompt: str, attachments: list[Path],
         return None, f"attachment missing: {missing}"
 
     # See (1): absolute, resolved, no symlinks left to guess at.
-    refs = " ".join(f"@{Path(a).resolve()}" for a in attachments)
+    refs = _READ_FILES.format(
+        paths=", ".join(str(Path(a).resolve()) for a in attachments))
+    model = model or _available_judge_model(exe)
     last = "no attempt made"
     for attempt in range(1, _ATTEMPTS + 1):
         verdict, last = _one_call(exe, refs, prompt, model, attachments)
@@ -381,7 +423,7 @@ def _one_call(exe: str, refs: str, prompt: str, model: str | None,
               attachment_paths: list[Path]) -> tuple[dict | None, str]:
     try:
         proc = subprocess.run(
-            [exe, "-p", f"{refs} {_NO_TOOLS}{prompt}",  # see (2): inline prompt
+            [exe, "-p", f"{refs}{prompt}",  # see (2): inline prompt; _READ_FILES
              "--model", model or DEFAULT_AGY_MODEL,
              "--print-timeout", AGY_TIMEOUT,
              "--output-format", "json"],
@@ -433,35 +475,25 @@ def _one_call(exe: str, refs: str, prompt: str, model: str | None,
         # difference.
         audio_bytes = _audio_bytes(attachment_paths)
         if audio_bytes:
-            # Primary evidence: agy's own conversation store. The media is
-            # written into it, so a run that heard the episode leaves a database
-            # about the size of the audio, and one that did not leaves a few
-            # hundred KB. Measured on 2026-09-16:
-            #     audio heard     20 MB, 32 MB, 37 MB, 92 MB (for 20-91 MB audio)
-            #     audio skipped   192 KB, 372 KB
-            # A two-orders-of-magnitude gap, independent of episode length and
-            # prompt size — which is exactly what the token count below is not.
-            conv = _conversation_bytes(cid)
-            if conv is not None:
-                if conv < audio_bytes * 0.25:
-                    return None, (f"agy's conversation holds {conv:,} bytes "
-                                  f"against {audio_bytes:,} bytes of audio — the "
-                                  f"media never went in. Verdict discarded.")
-            else:
-                # Fallback when the store cannot be found: the token count, NET
-                # of what the text costs by itself. The first version of this
-                # check compared the raw total with a third of the audio estimate
-                # and forgot the text: the prompt and a chapter PDF cost ~14.7K
-                # tokens with no audio at all, so a 45.9 MB regeneration of
-                # dulcan-030 sailed through at 14,711 tokens against a 14,370 bar
-                # and was published unheard on 2026-09-16.
-                text = _text_tokens_estimate(prompt, attachment_paths)
-                expected = _expected_audio_tokens(attachment_paths)
-                if seen < text + expected * 0.3:
-                    return None, (f"agy answered on {seen:,} input tokens; the "
-                                  f"text alone is ~{text:,} and the audio should "
-                                  f"add ~{expected:,} — it did not listen. "
-                                  f"Verdict discarded.")
+            # The evidence is the token count, NET of what the text costs by
+            # itself. Until December 2026 the primary evidence was the size of
+            # agy's conversation store, into which the media used to be copied;
+            # agy 1.5 stores media as separate artifacts instead, so a judge
+            # that genuinely heard the episode now leaves a store of a few
+            # hundred KB, and that check would discard every honest verdict.
+            #
+            # The token check must subtract the text: the prompt and a chapter
+            # PDF cost ~14.7K tokens with no audio at all, which is how a
+            # 45.9 MB regeneration of dulcan-030 once passed unheard at 14,711
+            # tokens. A 25-minute episode adds ~48K tokens of audio, far above
+            # the 30% of it required here.
+            text = _text_tokens_estimate(prompt, attachment_paths)
+            expected = _expected_audio_tokens(attachment_paths)
+            if seen < text + expected * 0.3:
+                return None, (f"agy answered on {seen:,} input tokens; the "
+                              f"text alone is ~{text:,} and the audio should "
+                              f"add ~{expected:,} — it did not listen. "
+                              f"Verdict discarded.")
 
         return verdict, f"ok in {took:.0f}s, {seen} input tokens"
     finally:
