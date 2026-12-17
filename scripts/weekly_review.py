@@ -1463,6 +1463,14 @@ def select_spotlights(nb_infos: list[dict]) -> list[dict]:
         for a in nb["articles"]:
             if not _spotlight_eligible_journal(a.get("journal", "")):
                 continue
+            # A spotlight is a whole episode on ONE paper, and on an abstract
+            # alone it comes out thin: the hosts run out of material and pad.
+            # Owner's decision 2026-12-17: only papers whose full text we hold.
+            # That text is PMC's open-access copy (fetch_article_text) — the
+            # archived, journal-deposited version, not a preprint or a
+            # third-party upload.
+            if not a.get("has_full_text"):
+                continue
             s = _spotlight_score(a, _has_signal_author(a))
             if s >= SPOTLIGHT_MIN_SCORE:
                 by_channel[channel].append((s, a, nb["topic"]["id"]))
@@ -1939,10 +1947,13 @@ def create_topic_summary(
         "",
     ]
 
+    # A single-paper episode (a spotlight) gets the whole fetched text: it has
+    # the judge's window to itself, and a full text is the reason it exists.
+    limit = 15000 if len(articles) == 1 else MAX_ARTICLE_CHARS
     for a in articles:
         abstract = a.get("abstract", "")
-        if len(abstract) > MAX_ARTICLE_CHARS:
-            abstract = abstract[:MAX_ARTICLE_CHARS] + "\u2026"
+        if len(abstract) > limit:
+            abstract = abstract[:limit] + "\u2026"
         if_val = a.get("impact_factor", 0)
         # Show the full journal name so NotebookLM reads it aloud properly,
         # with the abbreviation in parentheses for reference.
