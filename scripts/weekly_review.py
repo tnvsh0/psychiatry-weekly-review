@@ -263,14 +263,9 @@ TOPICS = [
         "max_articles": 40,
         "podcast_prompt": (
             "Produce a comprehensive discussion of this week's key findings in child "
-            "and adolescent psychiatry. The papers come from two places: the field's "
-            "own leading journals, and the child and adolescent mental-health papers "
-            "that appeared this week in the leading general medical, paediatric and "
-            "psychiatric journals. Treat both as one body of work, and when a paper "
-            "comes from a general journal, mention it briefly — reaching a general "
-            "readership is part of why it matters. Cover each paper according to its "
-            "own focus — methods, findings, clinical implications, and what a "
-            "child/adolescent psychiatry resident should take from it. "
+            "and adolescent psychiatry. Cover each paper according to its own focus — "
+            "methods, findings, clinical implications, and what a child/adolescent "
+            "psychiatry resident should take from it. "
             "Generate the podcast entirely in Hebrew."
         ),
     },
@@ -603,8 +598,7 @@ TOPICS = [
 CLUSTER_INTRO_HE: dict[str, str] = {
     "child_adolescent_core":
         "בפרק הזה נסקור את המאמרים שפורסמו השבוע בכתבי העת המרכזיים של "
-        "פסיכיאטריית הילד והמתבגר, ולצדם מחקרים על ילדים ומתבגרים שראו אור "
-        "בכתבי העת המובילים של הרפואה והפסיכיאטריה הכלליות.",
+        "פסיכיאטריית הילד והמתבגר.",
     "child_adolescent_highimpact":
         "בפרק הזה נתמקד במאמרים שנוגעים לפסיכיאטריה של הילד והמתבגר, "
         "אך פורסמו דווקא בכתבי העת המובילים של הרפואה הכללית.",
@@ -641,7 +635,8 @@ def _intro_directive_for(topic_id: str) -> str:
     (e.g. spotlights). Split-part topic_ids (`..._part2`) fall back to the
     base cluster's intro."""
     base = topic_id.split("_part")[0] if "_part" in topic_id else topic_id
-    intro = CLUSTER_INTRO_HE.get(base)
+    intro = ((MERGED_TOPIC_TEXT.get(base) or {}).get("intro_he")
+             if base in _MERGED_THIS_RUN else None) or CLUSTER_INTRO_HE.get(base)
     if not intro:
         return ""
     return (
@@ -1148,13 +1143,47 @@ CLUSTER_MERGES: dict[str, str] = {
 }
 
 
-def merge_small_clusters(nb_infos: list[dict]) -> list[dict]:
-    """Move each merged cluster's articles into the cluster it joins.
+# What a merged episode says about itself. Only a MERGED week uses this text:
+# when the two clusters stay apart, each keeps its own prompt and intro.
+MERGED_TOPIC_TEXT: dict[str, dict] = {
+    "child_adolescent_core": {
+        "podcast_prompt": (
+            "Produce a comprehensive discussion of this week's key findings in "
+            "child and adolescent psychiatry. The papers come from two places: the "
+            "field's own leading journals, and the child and adolescent mental-health "
+            "papers that appeared this week in the leading general medical, "
+            "paediatric and psychiatric journals. Treat both as one body of work, "
+            "and when a paper comes from a general journal, mention it briefly — "
+            "reaching a general readership is part of why it matters. Cover each "
+            "paper according to its own focus — methods, findings, clinical "
+            "implications, and what a child/adolescent psychiatry resident should "
+            "take from it. Generate the podcast entirely in Hebrew."
+        ),
+        "intro_he": (
+            "בפרק הזה נסקור את המאמרים שפורסמו השבוע בכתבי העת המרכזיים של "
+            "פסיכיאטריית הילד והמתבגר, ולצדם מחקרים על ילדים ומתבגרים שראו אור "
+            "בכתבי העת המובילים של הרפואה והפסיכיאטריה הכלליות."
+        ),
+    },
+}
 
-    Runs before auto-splitting, so a merged cluster that grows past the split
-    threshold becomes Part 1 / Part 2 like any other. The articles are re-tagged
-    with the host's topic_id, so articles.json and the feed descriptions place
-    them in the episode they are actually discussed in.
+# Clusters merged in THIS run, so _intro_directive_for can give them the merged
+# intro. Filled by merge_small_clusters.
+_MERGED_THIS_RUN: set[str] = set()
+
+
+def merge_small_clusters(nb_infos: list[dict]) -> list[dict]:
+    """Fold each small cluster into the one it joins — but only while the two
+    together stay within SPLIT_THRESHOLD.
+
+    A week with more papers than one episode can hold keeps them apart instead,
+    so the split follows the SOURCES (the field's own journals in one episode,
+    the general journals in the other) rather than auto_split_topics dealing
+    the papers out by impact factor; and each keeps its usual wording.
+
+    When merged, the articles are re-tagged with the host's topic_id and marked
+    `merged_from`, so articles.json, the feed description and a later
+    regeneration all know the episode covers both sources.
     """
     by_id = {nb["topic"]["id"]: nb for nb in nb_infos}
     kept = []
@@ -1163,11 +1192,21 @@ def merge_small_clusters(nb_infos: list[dict]) -> list[dict]:
         if host is None:
             kept.append(nb)
             continue
+        total = len(host["articles"]) + len(nb["articles"])
+        if total > SPLIT_THRESHOLD:
+            print(f"  {nb['topic']['id']} kept separate from {host['topic']['id']}: "
+                  f"{total} articles together is past the split threshold")
+            kept.append(nb)
+            continue
+        hid = host["topic"]["id"]
         for a in nb["articles"]:
-            a["topic_id"] = host["topic"]["id"]
+            a["topic_id"] = hid
+            a["merged_from"] = nb["topic"]["id"]
             host["articles"].append(a)
+        host["topic"] = {**host["topic"], **MERGED_TOPIC_TEXT.get(hid, {})}
+        _MERGED_THIS_RUN.add(hid)
         print(f"  merged {len(nb['articles'])} article(s) from "
-              f"{nb['topic']['id']} into {host['topic']['id']}")
+              f"{nb['topic']['id']} into {hid}")
     return kept
 
 
