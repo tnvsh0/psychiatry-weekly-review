@@ -97,6 +97,17 @@ def _current_prompt(date_str: str, topic_id: str) -> str | None:
     if topic is None:
         return None
     prompt = topic["podcast_prompt"]
+    # A week in which another cluster was folded into this one (see
+    # merge_small_clusters) gets the merged wording again, prompt and intro.
+    try:
+        arts = json.loads((REPO_ROOT / "summaries" / date_str / "articles.json")
+                          .read_text(encoding="utf-8"))
+        if any(a.get("topic_id") == base_id and a.get("merged_from") for a in arts):
+            merged = w.MERGED_TOPIC_TEXT.get(base_id) or {}
+            prompt = merged.get("podcast_prompt", prompt)
+            w._MERGED_THIS_RUN.add(base_id)
+    except Exception:
+        pass
     if "_part" in topic_id:
         arts_p = REPO_ROOT / "summaries" / date_str / "articles.json"
         n_parts = 2
