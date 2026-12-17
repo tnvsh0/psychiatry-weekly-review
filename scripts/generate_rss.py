@@ -149,7 +149,8 @@ TOPIC_LABELS: dict[str, tuple[str, str, str]] = {
     "child_adolescent_core": (
         "ליבה — פסיכיאטריית ילד ומתבגר",
         "Child & Adolescent Psychiatry — Core",
-        "סקירה שבועית של כתבי העת המרכזיים בפסיכיאטריית הילד והמתבגר.",
+        "סקירה שבועית של כתבי העת המרכזיים בפסיכיאטריית הילד והמתבגר, "
+        "לצד מחקרי ילדים ומתבגרים מכתבי העת המובילים ברפואה ובפסיכיאטריה הכללית.",
     ),
     "child_adolescent_highimpact": (
         "השפעה גבוהה — ילד ומתבגר",
@@ -363,23 +364,10 @@ CHANNELS: list[dict] = [
     # per-area selection caps in weekly_review.py (MAX_SPOTLIGHT_PER_CHANNEL)
     # are unchanged, so the mix across child / psychiatry / therapy stays
     # balanced — it just arrives in one place.
-    {
-        "id":          "spotlight",
-        "feed_file":   "feed-spotlight.xml",
-        "cover_file":  "cover-spotlight.png",
-        "title":       "Spotlight — מאמרי עומק בפסיכיאטריה",
-        "description": (
-            "פרקים ייעודיים ומעמיקים — כל פרק מוקדש למאמר מרכזי אחד "
-            "(מטה-אנליזה, מחקר אקראי מבוקר, סקירה שיטתית, הנחיה קלינית או "
-            "מחקר פורץ דרך) מכתבי העת המובילים, על פני פסיכיאטריית הילד "
-            "והמתבגר, פסיכיאטריה כללית וביולוגית, מדעי המוח, פסיכותרפיה "
-            "וקוגניציה. פרק-לוויין לסדרת הסקירה השבועית — מבוסס על PubMed "
-            "ומופק אוטומטית.\n\n"
-            f"{AI_DISCLOSURE}"
-        ),
-        "topic_ids":   [],
-        "spotlight_routing": "all",
-    },
+    # The separate Spotlight feed was retired 2026-12-17 (owner's decision):
+    # spotlights now appear in the review feed of their own area. The channel
+    # is gone from this list, so feed-spotlight.xml is no longer regenerated;
+    # the last version stays where it is for anyone still subscribed.
     # Combined feed retired 2026-05-29 — superseded by the dedicated channels
     # above. We deliberately stop generating feed.xml AND delete the leftover
     # file from docs/ so Spotify gets 404 on its next poll of the old
@@ -428,16 +416,24 @@ def get_channels_for_episode(
             continue
         if ch["topic_ids"] and base in ch["topic_ids"]:
             return [ch["id"]]
-    # Spotlight — every spotlight goes to the single merged spotlight feed.
-    # Since the 2026-07-19 merge there is nothing to route BY: the per-area
-    # keyword matching and the `spotlight_channel` field only ever decided
-    # which of the three feeds an episode landed in. That field is still
-    # written and still drives the balanced per-area SELECTION upstream in
-    # weekly_review.py — it just no longer picks a feed. This also fixes old
-    # releases automatically: they all fall into the one feed regardless of
-    # what they were originally tagged with.
+    # Spotlight — into the REVIEW feed of its own area (owner's decision,
+    # 2026-12-17): one feed per area is easier to follow than a separate
+    # spotlight show. The area is the `spotlight_channel` that the selection in
+    # weekly_review.py already writes into articles.json; releases from before
+    # that field existed fall back to the title keywords.
     if base.startswith("spotlight_"):
-        return ["spotlight"]
+        pmid = base.split("spotlight_", 1)[1]
+        if date_str and repo_root:
+            for a in _load_articles_for_date(date_str, repo_root):
+                if str(a.get("pmid", "")) == pmid and a.get("spotlight_channel") in (
+                        "child", "psychiatry", "therapy"):
+                    return [a["spotlight_channel"]]
+        text = release_name.lower()
+        if any(kw.lower() in text for kw in CHILD_PSYCH_KEYWORDS):
+            return ["child"]
+        if any(kw.lower() in text for kw in THERAPY_KEYWORDS):
+            return ["therapy"]
+        return ["psychiatry"]
     return ["psychiatry"]
 
 

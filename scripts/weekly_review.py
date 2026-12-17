@@ -263,9 +263,14 @@ TOPICS = [
         "max_articles": 40,
         "podcast_prompt": (
             "Produce a comprehensive discussion of this week's key findings in child "
-            "and adolescent psychiatry. Cover each paper according to its own focus — "
-            "methods, findings, clinical implications, and what a child/adolescent "
-            "psychiatry resident should take from it. "
+            "and adolescent psychiatry. The papers come from two places: the field's "
+            "own leading journals, and the child and adolescent mental-health papers "
+            "that appeared this week in the leading general medical, paediatric and "
+            "psychiatric journals. Treat both as one body of work, and when a paper "
+            "comes from a general journal, mention it briefly — reaching a general "
+            "readership is part of why it matters. Cover each paper according to its "
+            "own focus — methods, findings, clinical implications, and what a "
+            "child/adolescent psychiatry resident should take from it. "
             "Generate the podcast entirely in Hebrew."
         ),
     },
@@ -598,7 +603,8 @@ TOPICS = [
 CLUSTER_INTRO_HE: dict[str, str] = {
     "child_adolescent_core":
         "בפרק הזה נסקור את המאמרים שפורסמו השבוע בכתבי העת המרכזיים של "
-        "פסיכיאטריית הילד והמתבגר.",
+        "פסיכיאטריית הילד והמתבגר, ולצדם מחקרים על ילדים ומתבגרים שראו אור "
+        "בכתבי העת המובילים של הרפואה והפסיכיאטריה הכלליות.",
     "child_adolescent_highimpact":
         "בפרק הזה נתמקד במאמרים שנוגעים לפסיכיאטריה של הילד והמתבגר, "
         "אך פורסמו דווקא בכתבי העת המובילים של הרפואה הכללית.",
@@ -1131,6 +1137,40 @@ MAX_SPOTLIGHT_REVIEWS     = MAX_SPOTLIGHT_TOTAL
 # spotlight channel; we pick the top-scoring reviewed papers per channel. This
 # guarantees every domain (neuroscience, psychotherapy, cognition, development —
 # not just psychiatry) can earn a spotlight, drawn from its own journals.
+# Clusters searched separately but produced as one episode: key → the cluster
+# it joins. "High impact" (child/adolescent papers from Lancet Child, JAMA
+# Pediatrics and the generalist psychiatry journals) usually found 1-4 papers a
+# week, and an episode on one or two papers was thin. The owner asked on
+# 2026-12-17 to fold it into "core". It keeps its own SEARCH, because its
+# journals need the mental-health filter that the core journals must not get.
+CLUSTER_MERGES: dict[str, str] = {
+    "child_adolescent_highimpact": "child_adolescent_core",
+}
+
+
+def merge_small_clusters(nb_infos: list[dict]) -> list[dict]:
+    """Move each merged cluster's articles into the cluster it joins.
+
+    Runs before auto-splitting, so a merged cluster that grows past the split
+    threshold becomes Part 1 / Part 2 like any other. The articles are re-tagged
+    with the host's topic_id, so articles.json and the feed descriptions place
+    them in the episode they are actually discussed in.
+    """
+    by_id = {nb["topic"]["id"]: nb for nb in nb_infos}
+    kept = []
+    for nb in nb_infos:
+        host = by_id.get(CLUSTER_MERGES.get(nb["topic"]["id"], ""))
+        if host is None:
+            kept.append(nb)
+            continue
+        for a in nb["articles"]:
+            a["topic_id"] = host["topic"]["id"]
+            host["articles"].append(a)
+        print(f"  merged {len(nb['articles'])} article(s) from "
+              f"{nb['topic']['id']} into {host['topic']['id']}")
+    return kept
+
+
 CLUSTER_TO_SPOTLIGHT_CHANNEL: dict[str, str] = {
     "child_adolescent_core":        "child",
     "child_adolescent_highimpact":  "child",
@@ -3422,6 +3462,7 @@ def main(mode: str = "all"):
                     all_articles.append(a)
                     week_pmids.add(str(a.get("pmid", "")))
                     break
+        nb_infos = merge_small_clusters(nb_infos)
 
     # ── Spotlights (Wednesday): generate from the reviews-day SELECTION ────────
     # Spotlights are the papers the REVIEWS run already chose a few days earlier,
