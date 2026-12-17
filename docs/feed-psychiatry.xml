@@ -21,7 +21,7 @@
       <link>https://github.com/tnvsh0/psychiatry-weekly-review</link>
     </image>
     <language>he</language>
-    <lastBuildDate>Thu, 17 Dec 2026 20:37:39 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 20:38:06 +0000</lastBuildDate>
     <itunes:author>Tovia Wen</itunes:author>
     <itunes:category text="Health &amp; Fitness">
       <itunes:category text="Medicine"/>
@@ -13966,6 +13966,56 @@
 ⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
 
 — Spotlight Review —</itunes:summary>
+    </item>
+    <item>
+      <title>[מדעי המוח] גילוי חיישני הצמא ושיקום מחסום הדם-מוח — 2026-12-13</title>
+      <description>פרק זה כולל סקירה של 4 מאמרים:
+
+• Molecular signature and functional properties of human pluripotent stem cell-derived brain pericytes (Nat Neurosci · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43149714/
+
+• Molecular architecture of excitatory synapses onto parvalbumin inhibitory interneurons (Neuron · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43160212/
+
+• The G protein-coupled receptors OSGR-1 and OSGR-2 are osmosensors (Neuron · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43160210/
+
+• In vivo discordant change in microglial activation and mitochondrial activity in ageing and Alzheimer's disease (Brain · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43162427/
+
+קלאסטר: מדעי המוח
+סדרה: פסיכיאטריה ומדעי המוח
+תאריך הסקירה: 2026-12-13
+
+⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
+
+— Neuroscience —</description>
+      <guid isPermaLink="false">https://github.com/tnvsh0/psychiatry-weekly-review/releases/download/weekly-2026-12-13-neuroscience_part1/neuroscience_part1.mp3</guid>
+      <enclosure url="https://github.com/tnvsh0/psychiatry-weekly-review/releases/download/weekly-2026-12-13-neuroscience_part1/neuroscience_part1.mp3" length="12475821" type="audio/mpeg"/>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <itunes:author>Tovia Wen</itunes:author>
+      <itunes:duration>779</itunes:duration>
+      <itunes:summary>פרק זה כולל סקירה של 4 מאמרים:
+
+• Molecular signature and functional properties of human pluripotent stem cell-derived brain pericytes (Nat Neurosci · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43149714/
+
+• Molecular architecture of excitatory synapses onto parvalbumin inhibitory interneurons (Neuron · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43160212/
+
+• The G protein-coupled receptors OSGR-1 and OSGR-2 are osmosensors (Neuron · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43160210/
+
+• In vivo discordant change in microglial activation and mitochondrial activity in ageing and Alzheimer's disease (Brain · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43162427/
+
+קלאסטר: מדעי המוח
+סדרה: פסיכיאטריה ומדעי המוח
+תאריך הסקירה: 2026-12-13
+
+⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
+
+— Neuroscience —</itunes:summary>
     </item>
   </channel>
 </rss>
