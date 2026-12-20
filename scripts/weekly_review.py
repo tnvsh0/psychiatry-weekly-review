@@ -1842,6 +1842,13 @@ def fetch_article_text(articles: list[dict]) -> list[dict]:
 
     for i, article in enumerate(articles):
         pmid = article["pmid"]
+        # A spotlight's article arrives from the saved selection with its full
+        # text already in hand: keep that exact text (it is what the selection
+        # was judged on) rather than fetch again from a host that may refuse
+        # the server, and fall back to an abstract.
+        if article.get("has_full_text") and len(article.get("abstract") or "") >= 1500:
+            pmc_count += 1
+            continue
         article["has_full_text"] = False
         article["pmc_id"] = None
 
