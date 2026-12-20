@@ -3774,6 +3774,20 @@ def main(mode: str = "all"):
     # ── Phase 9: Drive backup + RSS (draft episodes excluded) + notify ──────
     backup_to_drive(env)
     update_rss_feed(env)
+    # Episodes held only for "detail" errors go out the same day with the
+    # correction spoken at the start. Until 2026-12-20 that happened only in
+    # Wednesday's judge_waiting_drafts, so ten of Sunday's episodes sat three
+    # days as drafts for a wrong number each. Core errors and episodes with
+    # more than three findings stay held; publish_with_correction decides.
+    if held and mode != "spotlights":
+        try:
+            subprocess.run([sys.executable, "-u",
+                            str(SCRIPTS_DIR / "publish_with_correction.py"),
+                            "--date", DATE_STR, "--held"],
+                           env=env, check=False, timeout=3 * 3600)
+        except Exception as e:
+            print(f"  WARNING: spoken corrections failed (non-fatal): {e}")
+        _commit_summaries("Record spoken corrections for today's held episodes")
     send_notification(nb_infos, env)
 
     # Now that the release, the Drive backup and the feed all exist, the local

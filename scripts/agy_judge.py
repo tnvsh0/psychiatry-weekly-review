@@ -388,6 +388,49 @@ def _alert_once(key: str, title: str, body: str, hours: float = 24) -> None:
         pass
 
 
+# agy's read_file hands back nothing it can hear for (a) audio over roughly
+# 20 MB and (b) AAC/M4A, even under an .mp3 name. On 2026-12-20 an 18.7 MB
+# episode came back "audio content could not be read" and went unjudged, and
+# NotebookLM's new Immersive format downloads as stereo M4A of ~25 MB. Both
+# reached the judge only as a regular-sized MP3. So the judge gets a mono
+# 64 kbps MP3 copy beside the original (same folder, which read_file is allowed
+# to open) whenever the original is large or not MP3; the copy is removed
+# afterwards. Speech loses nothing the judge needs at that rate.
+_JUDGE_MAX_BYTES = 14 * 1024 * 1024
+
+
+def _audio_codec(p: Path) -> str:
+    try:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "a:0",
+             "-show_entries", "stream=codec_name", "-of", "csv=p=0", str(p)],
+            capture_output=True, text=True, timeout=60)
+        return out.stdout.strip().lower()
+    except Exception:
+        return ""
+
+
+def _judgeable(p: Path) -> tuple[Path, bool]:
+    """(path to give the judge, whether it is a temporary copy)."""
+    p = Path(p)
+    if p.suffix.lower() not in _AUDIO_SUFFIXES or not shutil.which("ffmpeg"):
+        return p, False
+    try:
+        big = p.stat().st_size > _JUDGE_MAX_BYTES
+    except OSError:
+        return p, False
+    if not big and _audio_codec(p) in ("mp3", ""):
+        return p, False
+    out = p.with_name(p.stem + ".judge.mp3")
+    r = subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-y", "-i", str(p), "-ac", "1",
+         "-codec:a", "libmp3lame", "-b:a", "64k", str(out)],
+        capture_output=True, text=True, timeout=600)
+    if r.returncode != 0 or not out.exists():
+        return p, False
+    return out, True
+
+
 def judge_with_agy(prompt: str, attachments: list[Path],
                    model: str | None = None) -> tuple[dict | None, str]:
     """One judge call. Returns (verdict, diagnostic) -- verdict is None on
@@ -401,6 +444,17 @@ def judge_with_agy(prompt: str, attachments: list[Path],
     if missing:
         return None, f"attachment missing: {missing}"
 
+    shrunk = [_judgeable(Path(a)) for a in attachments]
+    try:
+        return _judge(exe, prompt, [a for a, _ in shrunk], model)
+    finally:
+        for a, temp in shrunk:
+            if temp:
+                a.unlink(missing_ok=True)
+
+
+def _judge(exe: str, prompt: str, attachments: list[Path],
+           model: str | None) -> tuple[dict | None, str]:
     # See (1): absolute, resolved, no symlinks left to guess at.
     refs = _READ_FILES.format(
         paths=", ".join(str(Path(a).resolve()) for a in attachments))
