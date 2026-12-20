@@ -18,5 +18,5 @@ google-genai>=1.0.0
 # (scripts/publish_with_correction.py). edge-tts has the better Hebrew voices;
 # gTTS is the fallback. Neither costs anything. ffmpeg, which joins the
 # correction to the episode, comes from apt — see vm/install.sh.
-edge-tts>=7.0.0
+edge-tts>=7.4.2
 gTTS>=2.5.0
