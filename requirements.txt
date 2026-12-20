@@ -20,3 +20,6 @@ google-genai>=1.0.0
 # correction to the episode, comes from apt — see vm/install.sh.
 edge-tts>=7.4.2
 gTTS>=2.5.0
+
+# Text of open-access PDFs found through OpenAlex (fetch_article_text).
+pypdf>=4.0.0

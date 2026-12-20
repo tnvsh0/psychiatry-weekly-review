@@ -1684,6 +1684,143 @@ def _pmc_text_from_xml(raw: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n\n".join(chunks)).strip()
 
 
+# ── Open-access full text beyond PMC ─────────────────────────────────────────
+# PMC holds a new paper weeks after the journal does, and on 2026-12-20 only 32
+# of 115 articles had a full text. The free copies that journals and
+# repositories publish themselves are indexed by OpenAlex (Unpaywall's data,
+# no key or sign-up) and Europe PMC. Only a copy that is the published version
+# or the peer-reviewed accepted manuscript is used, never a preprint or a copy
+# whose version is unknown (owner's rule: the episode must rest on the paper as
+# reviewed), and a PDF must carry the paper's own title, so a mismatched record
+# cannot slip in another paper.
+FULLTEXT_CHARS = 15000
+_OA_VERSIONS = ("publishedVersion", "acceptedVersion")
+_OA_HEADERS = {"User-Agent": "weekly-review-bot/1.0"}
+_OA_MAX_PDF_BYTES = 30 * 1024 * 1024
+
+
+def _fetch_dois(pmids: list[str]) -> dict[str, str]:
+    """PMID -> DOI for these articles, from PubMed's summaries (one call per 150)."""
+    dois: dict[str, str] = {}
+    for i in range(0, len(pmids), 150):
+        try:
+            r = requests.get(PUBMED_BASE + "esummary.fcgi", params={
+                "db": "pubmed", "id": ",".join(pmids[i:i + 150]), "retmode": "json",
+            }, timeout=30)
+            r.raise_for_status()
+            res = r.json().get("result", {})
+            for uid in res.get("uids", []):
+                for aid in res.get(uid, {}).get("articleids", []):
+                    if aid.get("idtype") == "doi" and aid.get("value"):
+                        dois[uid] = aid["value"].strip()
+        except Exception:
+            pass
+        time.sleep(0.4)
+    return dois
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def _title_in(title: str, text: str) -> bool:
+    """True when the text opens with this paper's title (letters and digits
+    only, so line breaks and hyphenation in a PDF don't matter)."""
+    key = _norm(title)[:50]
+    return len(key) >= 15 and key in _norm(text[:8000])
+
+
+def _jats_text(pmcid: str) -> str:
+    """The prose of a PMC / Europe PMC article, by PMCID."""
+    for url, params in (
+        (PUBMED_BASE + "efetch.fcgi",
+         {"db": "pmc", "id": pmcid.removeprefix("PMC"), "rettype": "full", "retmode": "text"}),
+        (f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML", None),
+    ):
+        try:
+            r = requests.get(url, params=params, timeout=30)
+            if r.status_code == 200 and len(r.text) > 1000:
+                text = _pmc_text_from_xml(r.text)
+                if len(text) >= 1500:
+                    return text
+        except Exception:
+            pass
+    return ""
+
+
+def _pdf_text(url: str) -> str:
+    """Text of a PDF at this URL, references cut off; empty on any failure."""
+    try:
+        from pypdf import PdfReader
+        import io
+        r = requests.get(url, headers=_OA_HEADERS, timeout=60, stream=True)
+        if r.status_code != 200:
+            return ""
+        data = b""
+        for chunk in r.iter_content(1 << 16):
+            data += chunk
+            if len(data) > _OA_MAX_PDF_BYTES:
+                return ""
+        if not data.startswith(b"%PDF"):
+            return ""
+        pages = [(pg.extract_text() or "") for pg in PdfReader(io.BytesIO(data)).pages]
+        text = re.sub(r"[ \t]+", " ", "\n".join(pages))
+        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        cut = max(text.rfind("\nReferences"), text.rfind("\nREFERENCES"))
+        if cut > len(text) // 2:
+            text = text[:cut].rstrip()
+        return text
+    except Exception:
+        return ""
+
+
+def _open_access_text(doi: str, title: str) -> tuple[str, str]:
+    """(text, where it came from) for a free published or accepted copy of this
+    paper, or ("", "") when there is none."""
+    # 1. OpenAlex: every legal free copy it knows, each labelled with its version.
+    try:
+        r = requests.get(f"https://api.openalex.org/works/doi:{doi}",
+                         params={"select": "title,locations"},
+                         headers=_OA_HEADERS, timeout=20)
+        locs = r.json().get("locations") or [] if r.status_code == 200 else []
+    except Exception:
+        locs = []
+    locs = sorted((l for l in locs if l.get("version") in _OA_VERSIONS),
+                  key=lambda l: l["version"] != "publishedVersion")
+    tried: set[str] = set()
+    for loc in locs:
+        version = loc["version"]
+        for u in (loc.get("pdf_url"), loc.get("landing_page_url")):
+            m = re.search(r"PMC\d+", u or "")
+            if m and m.group(0) not in tried:
+                tried.add(m.group(0))
+                text = _jats_text(m.group(0))
+                if text:
+                    return text, f"{m.group(0)} ({version})"
+        pdf = loc.get("pdf_url")
+        if pdf and pdf not in tried:
+            tried.add(pdf)
+            text = _pdf_text(pdf)
+            if len(text) >= 3000 and _title_in(title, text):
+                host = re.sub(r"^https?://(www\.)?", "", pdf).split("/")[0]
+                return text, f"{host} ({version})"
+    # 2. Europe PMC: a copy it holds itself (published, or the funder-deposited
+    #    author manuscript, which is peer reviewed).
+    try:
+        r = requests.get("https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+                         params={"query": f'DOI:"{doi}"', "format": "json",
+                                 "resultType": "lite"}, timeout=20)
+        for hit in r.json().get("resultList", {}).get("result", []):
+            pmcid = hit.get("pmcid")
+            if pmcid and pmcid not in tried and hit.get("inEPMC") == "Y":
+                text = _jats_text(pmcid)
+                if text:
+                    return text, f"Europe PMC {pmcid}"
+    except Exception:
+        pass
+    return "", ""
+
+
 def fetch_article_text(articles: list[dict]) -> list[dict]:
     """Fetch full text (PMC open access) or abstract for each article.
     Adds 'abstract', 'has_full_text', and 'pmc_id' keys. Modifies in-place."""
@@ -1710,7 +1847,7 @@ def fetch_article_text(articles: list[dict]) -> list[dict]:
                     # abstract below is the better source.
                     text = _pmc_text_from_xml(r.text)
                     if len(text) >= 1500:
-                        article["abstract"]      = text[:15000]
+                        article["abstract"]      = text[:FULLTEXT_CHARS]
                         article["has_full_text"] = True
                         article["pmc_id"]        = pmc_id
                         pmc_count += 1
@@ -1730,6 +1867,28 @@ def fetch_article_text(articles: list[dict]) -> list[dict]:
         time.sleep(1.2)
 
     print(f"  Done: {pmc_count}/{len(articles)} articles with PMC full text.")
+
+    # Second pass: free published / accepted copies outside PMC.
+    missing = [a for a in articles if not a.get("has_full_text")]
+    if missing:
+        dois = _fetch_dois([a["pmid"] for a in missing])
+        found = 0
+        print(f"  Looking for open-access copies of {len(missing)} more "
+              f"({len(dois)} with a DOI)...")
+        for a in missing:
+            doi = dois.get(a["pmid"])
+            if not doi:
+                continue
+            text, where = _open_access_text(doi, a.get("title", ""))
+            time.sleep(0.3)
+            if text:
+                a["abstract"] = text[:FULLTEXT_CHARS]
+                a["has_full_text"] = True
+                a["fulltext_source"] = where
+                found += 1
+                print(f"    + {a['pmid']}: {where}")
+        print(f"  Open-access copies found: {found}. "
+              f"Full text now {pmc_count + found}/{len(articles)}.")
     return articles
 
 # ── Step 2b: Load previous week's articles (continuity / "Last Week" section) ─
@@ -1876,6 +2035,7 @@ def save_articles_json(nb_infos: list[dict]) -> None:
                 "impact_factor": a.get("impact_factor", 0.0),
                 "abstract":      a.get("abstract", ""),
                 "has_full_text": a.get("has_full_text", False),
+                "fulltext_source": a.get("fulltext_source"),
                 "pmc_id":        a.get("pmc_id"),
                 "topic_id":      topic["id"],
                 "topic_he":      topic["label_he"],
