@@ -1441,6 +1441,9 @@ def build_spotlight_topic(rec: dict) -> dict:
     }
 
 
+SPOTLIGHT_MIN_TEXT_CHARS = 8000
+
+
 def select_spotlights(nb_infos: list[dict]) -> list[dict]:
     """Pick the spotlight papers FROM this run's review articles.
 
@@ -1470,6 +1473,12 @@ def select_spotlights(nb_infos: list[dict]) -> list[dict]:
             # archived, journal-deposited version, not a preprint or a
             # third-party upload.
             if not a.get("has_full_text"):
+                continue
+            # ...and long enough to carry an episode: about half the "full
+            # texts" were research letters under 8,000 characters, which a
+            # 20-minute episode stretches until the hosts start adding what
+            # the paper doesn't say (owner's decision 2026-12-20).
+            if len(a.get("abstract") or "") < SPOTLIGHT_MIN_TEXT_CHARS:
                 continue
             s = _spotlight_score(a, _has_signal_author(a))
             if s >= SPOTLIGHT_MIN_SCORE:
@@ -1693,7 +1702,11 @@ def _pmc_text_from_xml(raw: str) -> str:
 # whose version is unknown (owner's rule: the episode must rest on the paper as
 # reviewed), and a PDF must carry the paper's own title, so a mismatched record
 # cannot slip in another paper.
-FULLTEXT_CHARS = 15000
+# A full text is kept up to 40,000 characters: a spotlight gets all of it
+# (owner's decision 2026-12-20; at 15,000 the methods and discussion of a long
+# paper never reached the hosts), while a review episode still takes only
+# MAX_ARTICLE_CHARS of each article (create_topic_summary).
+FULLTEXT_CHARS = 40000
 _OA_VERSIONS = ("publishedVersion", "acceptedVersion")
 _OA_HEADERS = {"User-Agent": "weekly-review-bot/1.0"}
 _OA_MAX_PDF_BYTES = 30 * 1024 * 1024
@@ -2109,7 +2122,7 @@ def create_topic_summary(
 
     # A single-paper episode (a spotlight) gets the whole fetched text: it has
     # the judge's window to itself, and a full text is the reason it exists.
-    limit = 15000 if len(articles) == 1 else MAX_ARTICLE_CHARS
+    limit = FULLTEXT_CHARS if len(articles) == 1 else MAX_ARTICLE_CHARS
     for a in articles:
         abstract = a.get("abstract", "")
         if len(abstract) > limit:
