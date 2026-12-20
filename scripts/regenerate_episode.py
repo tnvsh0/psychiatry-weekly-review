@@ -153,6 +153,24 @@ def _quick_qc(date_str: str, topic_id: str, mp3: Path) -> dict | None:
     return v
 
 
+def _record_verdict(date_str: str, topic_id: str, verdict: dict | None) -> None:
+    """Store the new take's verdict in qc-results.json in place of the old
+    one. Without this the file kept the verdict of the audio that was just
+    replaced: on 2026-12-20 a regenerated episode scored 4 but the record still
+    said 3 with the old take's findings, which publish_with_correction would
+    then have spoken over a different recording."""
+    path = REPO_ROOT / "summaries" / date_str / "qc-results.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        if verdict:
+            data[topic_id] = verdict
+        else:
+            data.pop(topic_id, None)   # no verdict for this take: let a judge run
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as e:
+        print(f"  WARNING: could not record the new verdict: {e}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Regenerate one episode's audio.")
     ap.add_argument("--date", required=True)
@@ -188,6 +206,7 @@ def main() -> int:
                     "--repo", repo], capture_output=True, text=True, timeout=300)
 
     verdict = _quick_qc(args.date, args.topic, mp3)
+    _record_verdict(args.date, args.topic, verdict)
 
     if args.publish:
         # Publish only if the FRESH take actually passes the same gate — pushing
@@ -208,8 +227,13 @@ def main() -> int:
         if w._qc_should_hold(verdict):
             print("\n⏸️  The regenerated take still fails QC "
                   f"(verdict={verdict.get('verdict')}, "
-                  f"accuracy={verdict.get('accuracy')}) — leaving it held. "
-                  "Run again, or publish manually with publish_episode.py.")
+                  f"accuracy={verdict.get('accuracy')}).")
+            # Held only for "detail" errors: the same rule as every other held
+            # episode — it goes out with the correction spoken at the start.
+            # publish_with_correction decides; a "core" error stays held.
+            subprocess.run([sys.executable, str(SCRIPTS_DIR / "publish_with_correction.py"),
+                            "--date", args.date, "--topic", args.topic],
+                           env=env, check=False, timeout=3600)
             return 0
         print("  QC clean — publishing + rebuilding feeds...")
         subprocess.run([sys.executable, str(SCRIPTS_DIR / "publish_episode.py"),
