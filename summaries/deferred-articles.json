@@ -1,205 +1,5 @@
 [
   {
-    "pmid": "43018715",
-    "title": "Child and adolescent psychiatry in a polarized world - the societal and professional policy role of European child and adolescent psychiatry",
-    "journal": "Eur Child Adolesc Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43018715/",
-    "topic_id": "child_adolescent_core",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43013283",
-    "title": "Youth-Caregiver Discordance in Psychiatric Diagnosis and Clinical Problems in the ABCD Study",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43013283/",
-    "topic_id": "child_adolescent_highimpact",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43008762",
-    "title": "Talking with Voices: moving towards implementation?",
-    "journal": "Lancet Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43008762/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43013295",
-    "title": "AI and the Irreplaceable in Clinical Psychiatry-In Defense of Essential Standards of Practice",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43013295/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43014333",
-    "title": "Psychotherapy for autistic adults lacks guidance on the conduct of therapy itself",
-    "journal": "Lancet Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43014333/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43009221",
-    "title": "The Energetic Cost of Adaptation: Mitochondrial Responses to Early-Life Adversity",
-    "journal": "Biol Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43009221/",
-    "topic_id": "general_psychiatry_bio",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43009223",
-    "title": "Remarkable Advances, Sobering Truths",
-    "journal": "Biol Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43009223/",
-    "topic_id": "general_psychiatry_bio",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43009222",
-    "title": "Beyond the Absence of Distress: Episodic Memory Development and the Missing Half of Child Mental Health",
-    "journal": "Biol Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43009222/",
-    "topic_id": "general_psychiatry_bio",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43021447",
-    "title": "The forgotten fornix in retrosplenial amnesia",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43021447/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43021427",
-    "title": "Reading between the blinks: how much can prepulse inhibition tell us about fibromyalgia?",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43021427/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-15"
-  },
-  {
-    "pmid": "43051193",
-    "title": "Rising demand for youth mental health care: between diagnoses and needs",
-    "journal": "Lancet Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43051193/",
-    "topic_id": "child_adolescent_highimpact",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43037968",
-    "title": "Cannabidiol for Disruptive Behavior-The Verdict Is In",
-    "journal": "JAMA Pediatr",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43037968/",
-    "topic_id": "child_adolescent_highimpact",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43051201",
-    "title": "Naomi Fineberg: prioritising internet safety",
-    "journal": "Lancet Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43051201/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43050216",
-    "title": "The Validation Bottleneck for Psychiatric Biomarkers",
-    "journal": "JAMA Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43050216/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43051192",
-    "title": "The Lancet Psychiatry Commission on global action on problematic usage of the internet",
-    "journal": "Lancet Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43051192/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43046293",
-    "title": "A Conceptual Roadmap for the Future Diagnostic and Scientific Manual: Vision, Progress to Date, and What Comes Next",
-    "journal": "Am J Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43046293/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43051195",
-    "title": "Problematic internet use: a global mental health imperative",
-    "journal": "Lancet Psychiatry",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43051195/",
-    "topic_id": "general_psychiatry_clinical",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43038308",
-    "title": "Adverse Childhood Experiences in the Digital Era: An Urgent Call for Precision Assessment",
-    "journal": "Psychother Psychosom",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43038308/",
-    "topic_id": "child_development",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43038307",
-    "title": "The Need for Flexible, Co-Developed Adverse Childhood Experiences Assessment: Response to Chang and Su: \"Adverse Childhood Experiences in the Digital Era: An Urgent Call for Precision Assessment\"",
-    "journal": "Psychother Psychosom",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43038307/",
-    "topic_id": "child_development",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43051994",
-    "title": "Computational Insights into Afferent Integration Underlying Mechanical Allodynia",
-    "journal": "J Neurosci",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43051994/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43043867",
-    "title": "Context matters: serum neurofilament light chain, a diagnostic aid in amyotrophic lateral sclerosis",
-    "journal": "Brain",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43043867/",
-    "topic_id": "neuroscience",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43063028",
-    "title": "The case of Ms. J",
-    "journal": "Int J Psychoanal",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43063028/",
-    "topic_id": "psychotherapy",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43063035",
-    "title": "Discussion: The case of Ms. J",
-    "journal": "Int J Psychoanal",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43063035/",
-    "topic_id": "psychotherapy",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43063032",
-    "title": "Discussion: The Case of Ms J",
-    "journal": "Int J Psychoanal",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43063032/",
-    "topic_id": "psychotherapy",
-    "first_seen": "2026-11-22"
-  },
-  {
-    "pmid": "43063027",
-    "title": "Discussion of the case of Ms. J",
-    "journal": "Int J Psychoanal",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/43063027/",
-    "topic_id": "psychotherapy",
-    "first_seen": "2026-11-22"
-  },
-  {
     "pmid": "43066667",
     "title": "Expression of Concern: \"Efficacy of Paroxetine in the Treatment of Adolescent Major Depression: A Randomized, Controlled Trial\" (J Am Acad Child Adolesc Psychiatry, 40(7):762-772)",
     "journal": "J Am Acad Child Adolesc Psychiatry",
@@ -478,5 +278,61 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/43165739/",
     "topic_id": "cognition",
     "first_seen": "2026-12-13"
+  },
+  {
+    "pmid": "43231435",
+    "title": "Suicide Surveillance and Online Dissemination of Lethal Methods",
+    "journal": "JAMA Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43231435/",
+    "topic_id": "general_psychiatry_clinical",
+    "first_seen": "2026-12-27"
+  },
+  {
+    "pmid": "43231473",
+    "title": "Missed Opportunity in Abortion and Mental Health Study",
+    "journal": "JAMA Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43231473/",
+    "topic_id": "general_psychiatry_clinical",
+    "first_seen": "2026-12-27"
+  },
+  {
+    "pmid": "43231466",
+    "title": "Missed Opportunity in Abortion and Mental Health Study-Reply",
+    "journal": "JAMA Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43231466/",
+    "topic_id": "general_psychiatry_clinical",
+    "first_seen": "2026-12-27"
+  },
+  {
+    "pmid": "43228529",
+    "title": "Cannabis Use and Onset of Psychosis: When and Who?",
+    "journal": "Biol Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43228529/",
+    "topic_id": "general_psychiatry_bio",
+    "first_seen": "2026-12-27"
+  },
+  {
+    "pmid": "43228530",
+    "title": "The Challenge of Early Identification of Treatment Resistance in Schizophrenia",
+    "journal": "Biol Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43228530/",
+    "topic_id": "general_psychiatry_bio",
+    "first_seen": "2026-12-27"
+  },
+  {
+    "pmid": "43228528",
+    "title": "Methylazoxymethanol Acetate Model and the Post-D(2) Era: Complex Models for the Next Generation of Antipsychotics",
+    "journal": "Biol Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43228528/",
+    "topic_id": "general_psychiatry_bio",
+    "first_seen": "2026-12-27"
+  },
+  {
+    "pmid": "43228891",
+    "title": "Schwann cells convert mechanical stress from nerve-invading cancer into pain",
+    "journal": "Nat Neurosci",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43228891/",
+    "topic_id": "neuroscience",
+    "first_seen": "2026-12-27"
   }
 ]
