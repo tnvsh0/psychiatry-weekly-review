@@ -2832,6 +2832,11 @@ def run_backfill_sweep(env: dict) -> None:
         )
     except Exception as e:
         print(f"  WARNING: backfill sweep failed (non-fatal): {e}")
+    # The sweep's tools write verdicts, durations and the manifest, but only the
+    # feeds get committed. On 2026-12-28 two held episodes were regenerated,
+    # judged "ok" and published, while GitHub kept the first takes' "problem"
+    # verdicts — the record said an episode with a core error was live.
+    _commit_summaries("Record verdicts and durations from the backfill sweep")
 
 
 def run_qc_trends(env: dict) -> None:
