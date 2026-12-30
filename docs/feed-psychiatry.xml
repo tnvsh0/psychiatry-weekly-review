@@ -21,7 +21,7 @@
       <link>https://github.com/tnvsh0/psychiatry-weekly-review</link>
     </image>
     <language>he</language>
-    <lastBuildDate>Wed, 30 Dec 2026 07:10:35 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:11:49 +0000</lastBuildDate>
     <itunes:author>Tovia Wen</itunes:author>
     <itunes:category text="Health &amp; Fitness">
       <itunes:category text="Medicine"/>
@@ -14956,6 +14956,80 @@
 — Neuroscience —</itunes:summary>
     </item>
     <item>
+      <title>[ביולוגי/פרמקולוגיה] הסוד התאי של קלוזאפין והזדקנות מטראומה — 2026-12-06</title>
+      <description>פרק זה כולל סקירה של 8 מאמרים:
+
+• Cognitive regulation and recovery from alcohol use disorder: a neural circuit perspective (Mol Psychiatry · מאמר סקירה)
+  https://pubmed.ncbi.nlm.nih.gov/43139821/
+
+• Cell-type-specific transcriptomics of clozapine: implications for treatment-resistant schizophrenia (Mol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43113774/
+
+• Posttraumatic stress disorder onset and longitudinal change in biological aging (Mol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43132851/
+
+• Neuronal O-GlcNAcylation couples exercise-induced metabolic remodeling to dopaminergic neuroprotection (Mol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43113773/
+
+• Extracellular vesicles facilitate proteolytic fragmentation and maturation of tau fibrils in alzheimer's disease (Mol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43104008/
+
+• Disruption of neuronal endocannabinoid metabolism impairs synaptic and cognitive function (Biol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43143165/
+
+• Negativity Bias, Sleep, and Psychedelic Action: A Unified Model Through Sleep-Dependent Emotional Recalibration (Biol Psychiatry · מאמר סקירה)
+  https://pubmed.ncbi.nlm.nih.gov/43143166/
+
+• Influence of olanzapine on human liver function markers: evidence from a systematic review and meta-analysis of RCTs (BMC Gastroenterol · מטה-אנליזה)
+  https://pubmed.ncbi.nlm.nih.gov/43127295/
+
+קלאסטר: פסיכיאטריה ביולוגית
+סדרה: פסיכיאטריה ומדעי המוח
+תאריך הסקירה: 2026-12-06
+
+⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
+
+— Biological Psychiatry —</description>
+      <guid isPermaLink="false">https://github.com/tnvsh0/psychiatry-weekly-review/releases/download/weekly-2026-12-06-general_psychiatry_bio/general_psychiatry_bio.mp3</guid>
+      <enclosure url="https://github.com/tnvsh0/psychiatry-weekly-review/releases/download/weekly-2026-12-06-general_psychiatry_bio/general_psychiatry_bio.mp3" length="15895725" type="audio/mpeg"/>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <itunes:author>Tovia Wen</itunes:author>
+      <itunes:duration>993</itunes:duration>
+      <itunes:summary>פרק זה כולל סקירה של 8 מאמרים:
+
+• Cognitive regulation and recovery from alcohol use disorder: a neural circuit perspective (Mol Psychiatry · מאמר סקירה)
+  https://pubmed.ncbi.nlm.nih.gov/43139821/
+
+• Cell-type-specific transcriptomics of clozapine: implications for treatment-resistant schizophrenia (Mol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43113774/
+
+• Posttraumatic stress disorder onset and longitudinal change in biological aging (Mol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43132851/
+
+• Neuronal O-GlcNAcylation couples exercise-induced metabolic remodeling to dopaminergic neuroprotection (Mol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43113773/
+
+• Extracellular vesicles facilitate proteolytic fragmentation and maturation of tau fibrils in alzheimer's disease (Mol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43104008/
+
+• Disruption of neuronal endocannabinoid metabolism impairs synaptic and cognitive function (Biol Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43143165/
+
+• Negativity Bias, Sleep, and Psychedelic Action: A Unified Model Through Sleep-Dependent Emotional Recalibration (Biol Psychiatry · מאמר סקירה)
+  https://pubmed.ncbi.nlm.nih.gov/43143166/
+
+• Influence of olanzapine on human liver function markers: evidence from a systematic review and meta-analysis of RCTs (BMC Gastroenterol · מטה-אנליזה)
+  https://pubmed.ncbi.nlm.nih.gov/43127295/
+
+קלאסטר: פסיכיאטריה ביולוגית
+סדרה: פסיכיאטריה ומדעי המוח
+תאריך הסקירה: 2026-12-06
+
+⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
+
+— Biological Psychiatry —</itunes:summary>
+    </item>
+    <item>
       <title>[קליני] כשאפליקציות נכשלות והביולוגיה של המוח מנצחת — 2026-12-06</title>
       <description>פרק זה כולל סקירה של 7 מאמרים:
 
@@ -15014,6 +15088,62 @@
 
 • LIVE LIFE situation analysis for suicide prevention in Cambodia: a community case study of a national multisectoral policy consultation (Front Public Health · מאמר מחקרי)
   https://pubmed.ncbi.nlm.nih.gov/43115922/
+
+קלאסטר: פסיכיאטריה כללית — קלינית
+סדרה: פסיכיאטריה ומדעי המוח
+תאריך הסקירה: 2026-12-06
+
+⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
+
+— General Psychiatry — Clinical —</itunes:summary>
+    </item>
+    <item>
+      <title>[קליני] הירידה המפתיעה בדיכאון מתבגרים וטיפולי TMS — 2026-12-06</title>
+      <description>פרק זה כולל סקירה של 5 מאמרים:
+
+• Trends in Adolescent Major Depressive Episodes and Receipt of Treatment (JAMA Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43123582/
+
+• Efficacy of non-invasive brain stimulation combined with medications for bipolar depression: a systematic review and meta-analysis of randomized controlled trials (J Zhejiang Univ Sci B · מטה-אנליזה)
+  https://pubmed.ncbi.nlm.nih.gov/43115096/
+
+• Effects of 12-week multicomponent exercise on physical function in middle-aged and older patients with schizophrenia: a randomized controlled trial (BMC Psychiatry · RCT (מחקר אקראי מבוקר))
+  https://pubmed.ncbi.nlm.nih.gov/43120292/
+
+• Effects of a Contextualized safeTALK Suicide Prevention Program on Suicidal Ideation and Help-Seeking Intentions of Adolescent Helpers-A Pre-Post Intervention Study (Suicide Life Threat Behav · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43108388/
+
+• Burnout indicators among operators of Lebanon's national suicide prevention lifeline during the 2024 war: organizational correlates and implications for hotline practice (BMC Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43107980/
+
+קלאסטר: פסיכיאטריה כללית — קלינית
+סדרה: פסיכיאטריה ומדעי המוח
+תאריך הסקירה: 2026-12-06
+
+⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
+
+— General Psychiatry — Clinical —</description>
+      <guid isPermaLink="false">https://github.com/tnvsh0/psychiatry-weekly-review/releases/download/weekly-2026-12-06-general_psychiatry_clinical_part2/general_psychiatry_clinical_part2.mp3</guid>
+      <enclosure url="https://github.com/tnvsh0/psychiatry-weekly-review/releases/download/weekly-2026-12-06-general_psychiatry_clinical_part2/general_psychiatry_clinical_part2.mp3" length="12712365" type="audio/mpeg"/>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <itunes:author>Tovia Wen</itunes:author>
+      <itunes:duration>794</itunes:duration>
+      <itunes:summary>פרק זה כולל סקירה של 5 מאמרים:
+
+• Trends in Adolescent Major Depressive Episodes and Receipt of Treatment (JAMA Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43123582/
+
+• Efficacy of non-invasive brain stimulation combined with medications for bipolar depression: a systematic review and meta-analysis of randomized controlled trials (J Zhejiang Univ Sci B · מטה-אנליזה)
+  https://pubmed.ncbi.nlm.nih.gov/43115096/
+
+• Effects of 12-week multicomponent exercise on physical function in middle-aged and older patients with schizophrenia: a randomized controlled trial (BMC Psychiatry · RCT (מחקר אקראי מבוקר))
+  https://pubmed.ncbi.nlm.nih.gov/43120292/
+
+• Effects of a Contextualized safeTALK Suicide Prevention Program on Suicidal Ideation and Help-Seeking Intentions of Adolescent Helpers-A Pre-Post Intervention Study (Suicide Life Threat Behav · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43108388/
+
+• Burnout indicators among operators of Lebanon's national suicide prevention lifeline during the 2024 war: organizational correlates and implications for hotline practice (BMC Psychiatry · מאמר מחקרי)
+  https://pubmed.ncbi.nlm.nih.gov/43107980/
 
 קלאסטר: פסיכיאטריה כללית — קלינית
 סדרה: פסיכיאטריה ומדעי המוח
@@ -15190,62 +15320,6 @@
 ⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
 
 — Neuroscience —</itunes:summary>
-    </item>
-    <item>
-      <title>[קליני] הירידה המפתיעה בדיכאון מתבגרים וטיפולי TMS — 2026-12-06</title>
-      <description>פרק זה כולל סקירה של 5 מאמרים:
-
-• Trends in Adolescent Major Depressive Episodes and Receipt of Treatment (JAMA Psychiatry · מאמר מחקרי)
-  https://pubmed.ncbi.nlm.nih.gov/43123582/
-
-• Efficacy of non-invasive brain stimulation combined with medications for bipolar depression: a systematic review and meta-analysis of randomized controlled trials (J Zhejiang Univ Sci B · מטה-אנליזה)
-  https://pubmed.ncbi.nlm.nih.gov/43115096/
-
-• Effects of 12-week multicomponent exercise on physical function in middle-aged and older patients with schizophrenia: a randomized controlled trial (BMC Psychiatry · RCT (מחקר אקראי מבוקר))
-  https://pubmed.ncbi.nlm.nih.gov/43120292/
-
-• Effects of a Contextualized safeTALK Suicide Prevention Program on Suicidal Ideation and Help-Seeking Intentions of Adolescent Helpers-A Pre-Post Intervention Study (Suicide Life Threat Behav · מאמר מחקרי)
-  https://pubmed.ncbi.nlm.nih.gov/43108388/
-
-• Burnout indicators among operators of Lebanon's national suicide prevention lifeline during the 2024 war: organizational correlates and implications for hotline practice (BMC Psychiatry · מאמר מחקרי)
-  https://pubmed.ncbi.nlm.nih.gov/43107980/
-
-קלאסטר: פסיכיאטריה כללית — קלינית
-סדרה: פסיכיאטריה ומדעי המוח
-תאריך הסקירה: 2026-12-06
-
-⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
-
-— General Psychiatry — Clinical —</description>
-      <guid isPermaLink="false">https://github.com/tnvsh0/psychiatry-weekly-review/releases/download/weekly-2026-12-06-general_psychiatry_clinical_part2/general_psychiatry_clinical_part2.mp3</guid>
-      <enclosure url="https://github.com/tnvsh0/psychiatry-weekly-review/releases/download/weekly-2026-12-06-general_psychiatry_clinical_part2/general_psychiatry_clinical_part2.mp3" length="12712365" type="audio/mpeg"/>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <itunes:author>Tovia Wen</itunes:author>
-      <itunes:duration>794</itunes:duration>
-      <itunes:summary>פרק זה כולל סקירה של 5 מאמרים:
-
-• Trends in Adolescent Major Depressive Episodes and Receipt of Treatment (JAMA Psychiatry · מאמר מחקרי)
-  https://pubmed.ncbi.nlm.nih.gov/43123582/
-
-• Efficacy of non-invasive brain stimulation combined with medications for bipolar depression: a systematic review and meta-analysis of randomized controlled trials (J Zhejiang Univ Sci B · מטה-אנליזה)
-  https://pubmed.ncbi.nlm.nih.gov/43115096/
-
-• Effects of 12-week multicomponent exercise on physical function in middle-aged and older patients with schizophrenia: a randomized controlled trial (BMC Psychiatry · RCT (מחקר אקראי מבוקר))
-  https://pubmed.ncbi.nlm.nih.gov/43120292/
-
-• Effects of a Contextualized safeTALK Suicide Prevention Program on Suicidal Ideation and Help-Seeking Intentions of Adolescent Helpers-A Pre-Post Intervention Study (Suicide Life Threat Behav · מאמר מחקרי)
-  https://pubmed.ncbi.nlm.nih.gov/43108388/
-
-• Burnout indicators among operators of Lebanon's national suicide prevention lifeline during the 2024 war: organizational correlates and implications for hotline practice (BMC Psychiatry · מאמר מחקרי)
-  https://pubmed.ncbi.nlm.nih.gov/43107980/
-
-קלאסטר: פסיכיאטריה כללית — קלינית
-סדרה: פסיכיאטריה ומדעי המוח
-תאריך הסקירה: 2026-12-06
-
-⚠️ התוכן נוצר באופן אוטומטי באמצעות בינה מלאכותית — אינו מהווה ייעוץ רפואי, חובה לבדוק כל פרט מול המקור.
-
-— General Psychiatry — Clinical —</itunes:summary>
     </item>
   </channel>
 </rss>
